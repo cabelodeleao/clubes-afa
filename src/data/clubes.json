@@ -1,0 +1,20 @@
+[
+  { "nome": "MUSCULAÇÃO",     "valor": 20, "icone": "haltere" },
+  { "nome": "GERAES",         "valor": 20, "icone": "estrela" },
+  { "nome": "CSAV",           "valor": 20, "icone": "escudo" },
+  { "nome": "CTG",            "valor": 15, "icone": "chimarrao" },
+  { "nome": "CTNN",           "valor": 15, "icone": "globo" },
+  { "nome": "ESCALADA",       "valor": 15, "icone": "montanha" },
+  { "nome": "LITERATURA",     "valor": 10, "icone": "livro" },
+  { "nome": "JIU-JITSU",      "valor": 10, "icone": "faixa" },
+  { "nome": "MÚSICA",         "valor": 10, "icone": "nota" },
+  { "nome": "COCAFA",         "valor": 10, "icone": "xicara" },
+  { "nome": "AIRSOFT",        "valor": 10, "icone": "alvo" },
+  { "nome": "NEAG",           "valor": 10, "icone": "engrenagem" },
+  { "nome": "ESPÍRITA",       "valor": 8,  "icone": "pomba" },
+  { "nome": "NEGEC",          "valor": 7,  "icone": "grafico" },
+  { "nome": "INVESTIMENTO",   "valor": 5,  "icone": "cifrao" },
+  { "nome": "AEROMODELISMO",  "valor": 5,  "icone": "aviao" },
+  { "nome": "ACC",            "valor": 0,  "icone": "coracao" },
+  { "nome": "GRUPO CATÓLICO", "valor": 0,  "icone": "cruz" }
+]
