@@ -69,51 +69,10 @@ export default function Page() {
 
       {/* Conteúdo */}
       <section className="relative mx-auto w-full max-w-3xl flex-1 px-6 pb-16 sm:pb-24">
-        {/* Busca */}
-        <div className="mx-auto mt-2 max-w-xl">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              buscar();
-            }}
-            className="relative"
-          >
-            <div className="search-shell group relative flex items-center overflow-hidden rounded-xl border border-white/30 bg-white/[0.04] backdrop-blur-md">
-              <input
-                ref={inputRef}
-                value={valor}
-                onChange={(e) => setValor(e.target.value)}
-                inputMode="numeric"
-                autoFocus
-                aria-label="Número do cadete"
-                placeholder="Digite seu número (ex: 23000)"
-                className="flex-1 bg-transparent px-5 py-4 text-lg text-afa-paper placeholder:text-afa-steel/70 focus:outline-none sm:text-xl"
-              />
-              {valor && (
-                <button
-                  type="button"
-                  onClick={limpar}
-                  aria-label="Limpar"
-                  className="mr-1 flex h-10 w-10 items-center justify-center rounded-lg text-afa-steel transition hover:bg-white/5 hover:text-afa-paper"
-                >
-                  <IconX size={18} />
-                </button>
-              )}
-              <button
-                type="submit"
-                aria-label="Buscar"
-                className="m-1 flex h-12 w-12 items-center justify-center rounded-lg bg-white text-afa-bg transition hover:bg-white/85 active:scale-95"
-              >
-                <IconLupa size={22} />
-              </button>
-            </div>
-          </form>
-        </div>
-
         {/* Entrada e Saída de Clubes */}
         <aside
-          className="animate-fade-up mx-auto mt-6 max-w-xl rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-md sm:p-6"
-          style={{ animationDelay: '160ms' }}
+          className="animate-fade-up mx-auto mt-2 max-w-xl rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-md sm:p-6"
+          style={{ animationDelay: '120ms' }}
         >
           <div className="mb-4 flex items-center gap-3">
             <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-white/20" />
@@ -171,6 +130,50 @@ export default function Page() {
             </div>
           </div>
         </aside>
+
+        {/* Busca */}
+        <div className="mx-auto mt-12 max-w-xl sm:mt-14">
+          <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.32em] text-afa-steel sm:text-xs">
+            Consultar mensalidade
+          </p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              buscar();
+            }}
+            className="flex flex-col items-stretch gap-3 sm:flex-row"
+          >
+            <div className="search-shell group relative flex flex-1 items-center overflow-hidden rounded-xl border border-white/30 bg-white/[0.04] backdrop-blur-md">
+              <input
+                ref={inputRef}
+                value={valor}
+                onChange={(e) => setValor(e.target.value)}
+                inputMode="numeric"
+                autoFocus
+                aria-label="Número do cadete"
+                placeholder="Digite seu número (ex: 23000)"
+                className="flex-1 bg-transparent px-5 py-4 text-lg text-afa-paper placeholder:text-afa-steel/70 focus:outline-none sm:text-xl"
+              />
+              {valor && (
+                <button
+                  type="button"
+                  onClick={limpar}
+                  aria-label="Limpar"
+                  className="mr-2 flex h-10 w-10 items-center justify-center rounded-lg text-afa-steel transition hover:bg-white/5 hover:text-afa-paper"
+                >
+                  <IconX size={18} />
+                </button>
+              )}
+            </div>
+            <button
+              type="submit"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-xl bg-white px-7 text-base font-semibold uppercase tracking-[0.18em] text-afa-bg shadow-[0_6px_22px_rgba(255,255,255,0.18)] transition-all duration-200 hover:-translate-y-px hover:bg-white/95 hover:shadow-[0_8px_30px_rgba(255,255,255,0.32)] active:scale-[0.98] sm:min-w-[150px]"
+            >
+              <IconLupa size={22} strokeWidth={2.25} />
+              <span>Buscar</span>
+            </button>
+          </form>
+        </div>
 
         {/* Resultado */}
         <div className="mt-10">
