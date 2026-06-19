@@ -110,6 +110,68 @@ export default function Page() {
           </form>
         </div>
 
+        {/* Entrada e Saída de Clubes */}
+        <aside
+          className="animate-fade-up mx-auto mt-6 max-w-xl rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-md sm:p-6"
+          style={{ animationDelay: '160ms' }}
+        >
+          <div className="mb-4 flex items-center gap-3">
+            <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-white/20" />
+            <h2 className="text-xs font-semibold uppercase tracking-[0.24em] text-afa-paper/85 sm:text-sm">
+              Entrada e Saída de Clubes
+            </h2>
+            <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-white/20" />
+          </div>
+
+          <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfhUx-_s6Y7IqELdUi34jv_B-WEYa1VgMsEwBCn7UFcizJokw/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.14em] text-afa-paper transition-all duration-200 hover:-translate-y-px hover:border-white/60 hover:bg-white/[0.14] hover:shadow-[0_0_28px_rgba(255,255,255,0.28)] active:scale-[0.98] sm:text-sm"
+            >
+              Acessar Formulário
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="-mr-0.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden
+              >
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+
+            <div className="inline-flex items-center justify-center gap-2 rounded-lg border border-amber-400/35 bg-amber-400/[0.08] px-3 py-2 text-xs text-amber-200 sm:text-[13px]">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className="shrink-0"
+              >
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 10h18M8 3v4M16 3v4" />
+                <circle cx="16" cy="15" r="1.3" fill="currentColor" stroke="none" />
+              </svg>
+              <span>
+                <span className="font-semibold text-amber-100">Prazo:</span>{' '}
+                até o dia 19 de cada mês
+              </span>
+            </div>
+          </div>
+        </aside>
+
         {/* Resultado */}
         <div className="mt-10">
           {status.kind === 'idle' && (
