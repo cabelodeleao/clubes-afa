@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import Image from 'next/image';
 import type { Cadete, ClubeInfo } from '@/lib/types';
 import { ClubeIcon } from './icons/ClubeIcon';
 import { formatBRL, turmaDoNumero } from '@/lib/search';
@@ -8,6 +9,13 @@ import clubesData from '@/data/clubes.json';
 const clubesMap = new Map<string, ClubeInfo>(
   (clubesData as ClubeInfo[]).map((c) => [c.nome, c])
 );
+
+const ESQUADRAO: Record<string, { imagem: string; nome: string }> = {
+  '23': { imagem: '/turma-preta.png', nome: 'ATHOS' },
+  '24': { imagem: '/turma-vermelha.png', nome: 'UIRAÇU' },
+  '25': { imagem: '/turma-azul.png', nome: 'PERSEU' },
+  '26': { imagem: '/turma-verde.png', nome: 'DRAKON' },
+};
 
 function isGratuito(nome: string, valor: number): boolean {
   return valor === 0 || nome === 'ACC' || nome === 'GRUPO CATÓLICO';
@@ -22,6 +30,7 @@ type CSSVarStyle = CSSProperties & {
 export function CadeteCard({ cadete }: { cadete: Cadete }) {
   const turma = turmaDoNumero(cadete.numero);
   const tema = temaTurma(turma);
+  const esquadrao = ESQUADRAO[turma];
 
   const articleStyle: CSSVarStyle = {
     '--accent': tema.accent,
@@ -42,6 +51,28 @@ export function CadeteCard({ cadete }: { cadete: Cadete }) {
           background: `linear-gradient(to right, transparent, ${tema.accent}, transparent)`,
         }}
       />
+
+      {esquadrao && (
+        <div className="mb-6 flex flex-col items-center gap-2">
+          <Image
+            src={esquadrao.imagem}
+            alt={`Bolacha do Esquadrão ${esquadrao.nome}`}
+            width={120}
+            height={120}
+            className="animate-bolacha-in rounded-full"
+            style={{
+              border: `3px solid ${tema.accent}`,
+              boxShadow: `0 0 18px ${tema.accentGlow}, 0 0 36px ${tema.accentGlow}`,
+            }}
+          />
+          <p
+            className="text-xs font-bold uppercase tracking-[0.22em]"
+            style={{ color: tema.accentSoft }}
+          >
+            Esquadrão {esquadrao.nome}
+          </p>
+        </div>
+      )}
 
       <header className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>

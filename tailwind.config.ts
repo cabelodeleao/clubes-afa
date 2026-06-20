@@ -17,6 +17,7 @@ const config: Config = {
         'fade-up': 'fadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-in': 'fadeIn 400ms ease-out both',
         twinkle: 'twinkle 4s ease-in-out infinite',
+        'bolacha-in': 'bolachaIn 550ms cubic-bezier(0.22, 1, 0.36, 1) both',
       },
       keyframes: {
         fadeUp: {
@@ -30,6 +31,10 @@ const config: Config = {
         twinkle: {
           '0%, 100%': { opacity: '0.2' },
           '50%': { opacity: '0.9' },
+        },
+        bolachaIn: {
+          '0%': { opacity: '0', transform: 'scale(0.8)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
         },
       },
     },
