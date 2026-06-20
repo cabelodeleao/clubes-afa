@@ -6,9 +6,12 @@
   color-scheme: dark;
 }
 
-html,
-body {
+/* Cor-base no <html> (atrás de tudo). O <body> NÃO leva background opaco,
+   senão ele cobriria o canvas de partículas que fica em z-index negativo. */
+html {
   background-color: #0a1628;
+}
+body {
   color: #e8ecf1;
 }
 
